@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFMC Data Extension Creator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+    </div>
+    
+    <div class="container glass-panel">
+        <header>
+            <h1>Data Extension Creator</h1>
+            <p>Define your schema to build a Data Extension in Salesforce Marketing Cloud.</p>
+        </header>
+
+        <form id="deForm">
+            <section class="form-section">
+                <h2>General Details</h2>
+                <div class="form-group">
+                    <label for="deName">Data Extension Name</label>
+                    <input type="text" id="deName" placeholder="e.g. My_Audience_Data" required>
+                </div>
+                <div class="form-group">
+                    <label for="deCustomerKey">Customer Key (Optional)</label>
+                    <input type="text" id="deCustomerKey" placeholder="Leave blank to auto-generate">
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="isSendable">
+                    <label for="isSendable">Is Sendable?</label>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <div class="section-header">
+                    <h2>Fields</h2>
+                    <button type="button" id="addFieldBtn" class="btn-secondary">+ Add Field</button>
+                </div>
+                <div id="fieldsContainer">
+                    <!-- Fields will be injected here via JS -->
+                </div>
+            </section>
+
+            <button type="submit" id="submitBtn" class="btn-primary">
+                <span id="btnText">Create Data Extension</span>
+                <span id="spinner" class="spinner hidden"></span>
+            </button>
+        </form>
+
+        <div id="notification" class="notification hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
